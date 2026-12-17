@@ -1,0 +1,4056 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1293073d-1733-409a-b19b-b48cb2d2c731",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "commit_state"
+      ],
+      "writes": [
+        "s|enum|public.commit_state",
+        "n|enum|public.commit_state",
+        "e|enum|public.commit_state",
+        "n|type|public.commit_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "delivery_state"
+      ],
+      "writes": [
+        "s|enum|public.delivery_state",
+        "n|enum|public.delivery_state",
+        "e|enum|public.delivery_state",
+        "n|type|public.delivery_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "friendship_status"
+      ],
+      "writes": [
+        "s|enum|public.friendship_status",
+        "n|enum|public.friendship_status",
+        "e|enum|public.friendship_status",
+        "n|type|public.friendship_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "media_kind"
+      ],
+      "writes": [
+        "s|enum|public.media_kind",
+        "n|enum|public.media_kind",
+        "e|enum|public.media_kind",
+        "n|type|public.media_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "media_state"
+      ],
+      "writes": [
+        "s|enum|public.media_state",
+        "n|enum|public.media_state",
+        "e|enum|public.media_state",
+        "n|type|public.media_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "platform"
+      ],
+      "writes": [
+        "s|enum|public.platform",
+        "n|enum|public.platform",
+        "e|enum|public.platform",
+        "n|type|public.platform"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "report_status"
+      ],
+      "writes": [
+        "s|enum|public.report_status",
+        "n|enum|public.report_status",
+        "e|enum|public.report_status",
+        "n|type|public.report_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "story_audience"
+      ],
+      "writes": [
+        "s|enum|public.story_audience",
+        "n|enum|public.story_audience",
+        "e|enum|public.story_audience",
+        "n|type|public.story_audience"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "blocks"
+      ],
+      "writes": [
+        "s|tbl|public.blocks",
+        "n|tbl|public.blocks",
+        "e|tbl|public.blocks",
+        "n|rel|public.blocks",
+        "n|type|public.blocks",
+        "n|rel|public.blocks_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "devices"
+      ],
+      "writes": [
+        "s|tbl|public.devices",
+        "n|tbl|public.devices",
+        "e|tbl|public.devices",
+        "n|rel|public.devices",
+        "n|type|public.devices",
+        "n|rel|public.devices_pkey",
+        "n|rel|public.devices_user_installation_uq"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.platform"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendships"
+      ],
+      "writes": [
+        "s|tbl|public.friendships",
+        "n|tbl|public.friendships",
+        "e|tbl|public.friendships",
+        "n|rel|public.friendships",
+        "n|type|public.friendships",
+        "n|rel|public.friendships_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.friendship_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "media_assets"
+      ],
+      "writes": [
+        "s|tbl|public.media_assets",
+        "n|tbl|public.media_assets",
+        "e|tbl|public.media_assets",
+        "n|rel|public.media_assets",
+        "n|type|public.media_assets",
+        "n|rel|public.media_assets_pkey",
+        "n|rel|public.media_assets_storage_key_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.media_kind",
+        "n|enum|public.media_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "outbox_events"
+      ],
+      "writes": [
+        "s|tbl|public.outbox_events",
+        "n|tbl|public.outbox_events",
+        "e|tbl|public.outbox_events",
+        "n|rel|public.outbox_events",
+        "n|type|public.outbox_events",
+        "n|rel|public.outbox_events_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|tbl|public.reports",
+        "n|tbl|public.reports",
+        "e|tbl|public.reports",
+        "n|rel|public.reports",
+        "n|type|public.reports",
+        "n|rel|public.reports_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.report_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "snap_recipients"
+      ],
+      "writes": [
+        "s|tbl|public.snap_recipients",
+        "n|tbl|public.snap_recipients",
+        "e|tbl|public.snap_recipients",
+        "n|rel|public.snap_recipients",
+        "n|type|public.snap_recipients",
+        "n|rel|public.snap_recipients_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.delivery_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "snaps"
+      ],
+      "writes": [
+        "s|tbl|public.snaps",
+        "n|tbl|public.snaps",
+        "e|tbl|public.snaps",
+        "n|rel|public.snaps",
+        "n|type|public.snaps",
+        "n|rel|public.snaps_pkey",
+        "n|rel|public.snaps_sender_client_send_uq",
+        "n|rel|public.snaps_media_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.commit_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "stories"
+      ],
+      "writes": [
+        "s|tbl|public.stories",
+        "n|tbl|public.stories",
+        "e|tbl|public.stories",
+        "n|rel|public.stories",
+        "n|type|public.stories",
+        "n|rel|public.stories_pkey",
+        "n|rel|public.stories_author_client_post_uq",
+        "n|rel|public.stories_media_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.story_audience",
+        "n|enum|public.commit_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_audience_members"
+      ],
+      "writes": [
+        "s|tbl|public.story_audience_members",
+        "n|tbl|public.story_audience_members",
+        "e|tbl|public.story_audience_members",
+        "n|rel|public.story_audience_members",
+        "n|type|public.story_audience_members",
+        "n|rel|public.story_audience_members_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_views"
+      ],
+      "writes": [
+        "s|tbl|public.story_views",
+        "n|tbl|public.story_views",
+        "e|tbl|public.story_views",
+        "n|rel|public.story_views",
+        "n|type|public.story_views",
+        "n|rel|public.story_views_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "streaks"
+      ],
+      "writes": [
+        "s|tbl|public.streaks",
+        "n|tbl|public.streaks",
+        "e|tbl|public.streaks",
+        "n|rel|public.streaks",
+        "n|type|public.streaks",
+        "n|rel|public.streaks_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_events"
+      ],
+      "writes": [
+        "s|tbl|public.user_events",
+        "n|tbl|public.user_events",
+        "e|tbl|public.user_events",
+        "n|rel|public.user_events",
+        "n|type|public.user_events",
+        "n|rel|public.user_events_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_auth_provider_id_key",
+        "n|rel|public.users_username_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "blocks",
+        "blocks_blocked_idx"
+      ],
+      "writes": [
+        "s|idx|public.blocks_blocked_idx",
+        "n|idx|public.blocks_blocked_idx",
+        "e|idx|public.blocks_blocked_idx",
+        "n|rel|public.blocks_blocked_idx"
+      ],
+      "reads": [
+        "n|tbl|public.blocks",
+        "n|sch|public",
+        "n|col|public.blocks.blocked_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "devices",
+        "devices_push_token_uq"
+      ],
+      "writes": [
+        "s|idx|public.devices_push_token_uq",
+        "n|idx|public.devices_push_token_uq",
+        "e|idx|public.devices_push_token_uq",
+        "n|rel|public.devices_push_token_uq"
+      ],
+      "reads": [
+        "n|tbl|public.devices",
+        "n|sch|public",
+        "n|col|public.devices.push_token"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "friendships",
+        "friendships_high_idx"
+      ],
+      "writes": [
+        "s|idx|public.friendships_high_idx",
+        "n|idx|public.friendships_high_idx",
+        "e|idx|public.friendships_high_idx",
+        "n|rel|public.friendships_high_idx"
+      ],
+      "reads": [
+        "n|tbl|public.friendships",
+        "n|sch|public",
+        "n|col|public.friendships.user_high",
+        "n|col|public.friendships.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "media_assets",
+        "media_pending_upload_idx"
+      ],
+      "writes": [
+        "s|idx|public.media_pending_upload_idx",
+        "n|idx|public.media_pending_upload_idx",
+        "e|idx|public.media_pending_upload_idx",
+        "n|rel|public.media_pending_upload_idx"
+      ],
+      "reads": [
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|col|public.media_assets.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "media_assets",
+        "media_pending_delete_idx"
+      ],
+      "writes": [
+        "s|idx|public.media_pending_delete_idx",
+        "n|idx|public.media_pending_delete_idx",
+        "e|idx|public.media_pending_delete_idx",
+        "n|rel|public.media_pending_delete_idx"
+      ],
+      "reads": [
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|col|public.media_assets.hold_until"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "outbox_events",
+        "outbox_pending_idx"
+      ],
+      "writes": [
+        "s|idx|public.outbox_pending_idx",
+        "n|idx|public.outbox_pending_idx",
+        "e|idx|public.outbox_pending_idx",
+        "n|rel|public.outbox_pending_idx"
+      ],
+      "reads": [
+        "n|tbl|public.outbox_events",
+        "n|sch|public",
+        "n|col|public.outbox_events.available_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reports",
+        "reports_open_idx"
+      ],
+      "writes": [
+        "s|idx|public.reports_open_idx",
+        "n|idx|public.reports_open_idx",
+        "e|idx|public.reports_open_idx",
+        "n|rel|public.reports_open_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|col|public.reports.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "snap_recipients",
+        "snap_recipients_inbox_idx"
+      ],
+      "writes": [
+        "s|idx|public.snap_recipients_inbox_idx",
+        "n|idx|public.snap_recipients_inbox_idx",
+        "e|idx|public.snap_recipients_inbox_idx",
+        "n|rel|public.snap_recipients_inbox_idx"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|col|public.snap_recipients.recipient_id",
+        "n|col|public.snap_recipients.snap_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "snap_recipients",
+        "snap_recipients_live_idx"
+      ],
+      "writes": [
+        "s|idx|public.snap_recipients_live_idx",
+        "n|idx|public.snap_recipients_live_idx",
+        "e|idx|public.snap_recipients_live_idx",
+        "n|rel|public.snap_recipients_live_idx"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|col|public.snap_recipients.recipient_id",
+        "n|col|public.snap_recipients.snap_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "snap_recipients",
+        "snap_recipients_expiry_idx"
+      ],
+      "writes": [
+        "s|idx|public.snap_recipients_expiry_idx",
+        "n|idx|public.snap_recipients_expiry_idx",
+        "e|idx|public.snap_recipients_expiry_idx",
+        "n|rel|public.snap_recipients_expiry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|col|public.snap_recipients.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "snaps",
+        "snaps_sender_idx"
+      ],
+      "writes": [
+        "s|idx|public.snaps_sender_idx",
+        "n|idx|public.snaps_sender_idx",
+        "e|idx|public.snaps_sender_idx",
+        "n|rel|public.snaps_sender_idx"
+      ],
+      "reads": [
+        "n|tbl|public.snaps",
+        "n|sch|public",
+        "n|col|public.snaps.sender_id",
+        "n|col|public.snaps.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "stories",
+        "stories_feed_idx"
+      ],
+      "writes": [
+        "s|idx|public.stories_feed_idx",
+        "n|idx|public.stories_feed_idx",
+        "e|idx|public.stories_feed_idx",
+        "n|rel|public.stories_feed_idx"
+      ],
+      "reads": [
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|col|public.stories.author_id",
+        "n|col|public.stories.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "stories",
+        "stories_expiry_idx"
+      ],
+      "writes": [
+        "s|idx|public.stories_expiry_idx",
+        "n|idx|public.stories_expiry_idx",
+        "e|idx|public.stories_expiry_idx",
+        "n|rel|public.stories_expiry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|col|public.stories.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "story_views",
+        "story_views_viewer_idx"
+      ],
+      "writes": [
+        "s|idx|public.story_views_viewer_idx",
+        "n|idx|public.story_views_viewer_idx",
+        "e|idx|public.story_views_viewer_idx",
+        "n|rel|public.story_views_viewer_idx"
+      ],
+      "reads": [
+        "n|tbl|public.story_views",
+        "n|sch|public",
+        "n|col|public.story_views.viewer_id",
+        "n|col|public.story_views.story_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "streaks",
+        "streaks_expiry_idx"
+      ],
+      "writes": [
+        "s|idx|public.streaks_expiry_idx",
+        "n|idx|public.streaks_expiry_idx",
+        "e|idx|public.streaks_expiry_idx",
+        "n|rel|public.streaks_expiry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.streaks",
+        "n|sch|public",
+        "n|col|public.streaks.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "user_events",
+        "user_events_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.user_events_user_idx",
+        "n|idx|public.user_events_user_idx",
+        "e|idx|public.user_events_user_idx",
+        "n|rel|public.user_events_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.user_events",
+        "n|sch|public",
+        "n|col|public.user_events.user_id",
+        "n|col|public.user_events.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "blocks"
+      ],
+      "writes": [
+        "s|fk|public.blocks.blocks_blocker_id_users_id_fkey",
+        "n|fk|public.blocks.blocks_blocker_id_users_id_fkey",
+        "e|fk|public.blocks.blocks_blocker_id_users_id_fkey",
+        "n|con|public.blocks.blocks_blocker_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.blocks",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.blocks.blocker_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "blocks"
+      ],
+      "writes": [
+        "s|fk|public.blocks.blocks_blocked_id_users_id_fkey",
+        "n|fk|public.blocks.blocks_blocked_id_users_id_fkey",
+        "e|fk|public.blocks.blocks_blocked_id_users_id_fkey",
+        "n|con|public.blocks.blocks_blocked_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.blocks",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.blocks.blocked_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "devices"
+      ],
+      "writes": [
+        "s|fk|public.devices.devices_user_id_users_id_fkey",
+        "n|fk|public.devices.devices_user_id_users_id_fkey",
+        "e|fk|public.devices.devices_user_id_users_id_fkey",
+        "n|con|public.devices.devices_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.devices",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.devices.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendships"
+      ],
+      "writes": [
+        "s|fk|public.friendships.friendships_user_low_users_id_fkey",
+        "n|fk|public.friendships.friendships_user_low_users_id_fkey",
+        "e|fk|public.friendships.friendships_user_low_users_id_fkey",
+        "n|con|public.friendships.friendships_user_low_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.friendships",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.friendships.user_low",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendships"
+      ],
+      "writes": [
+        "s|fk|public.friendships.friendships_user_high_users_id_fkey",
+        "n|fk|public.friendships.friendships_user_high_users_id_fkey",
+        "e|fk|public.friendships.friendships_user_high_users_id_fkey",
+        "n|con|public.friendships.friendships_user_high_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.friendships",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.friendships.user_high",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendships"
+      ],
+      "writes": [
+        "s|fk|public.friendships.friendships_requested_by_users_id_fkey",
+        "n|fk|public.friendships.friendships_requested_by_users_id_fkey",
+        "e|fk|public.friendships.friendships_requested_by_users_id_fkey",
+        "n|con|public.friendships.friendships_requested_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.friendships",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.friendships.requested_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "media_assets"
+      ],
+      "writes": [
+        "s|fk|public.media_assets.media_assets_owner_id_users_id_fkey",
+        "n|fk|public.media_assets.media_assets_owner_id_users_id_fkey",
+        "e|fk|public.media_assets.media_assets_owner_id_users_id_fkey",
+        "n|con|public.media_assets.media_assets_owner_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.media_assets.owner_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_reporter_id_users_id_fkey",
+        "n|fk|public.reports.reports_reporter_id_users_id_fkey",
+        "e|fk|public.reports.reports_reporter_id_users_id_fkey",
+        "n|con|public.reports.reports_reporter_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reports.reporter_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_target_user_id_users_id_fkey",
+        "n|fk|public.reports.reports_target_user_id_users_id_fkey",
+        "e|fk|public.reports.reports_target_user_id_users_id_fkey",
+        "n|con|public.reports.reports_target_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reports.target_user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_target_snap_id_snaps_id_fkey",
+        "n|fk|public.reports.reports_target_snap_id_snaps_id_fkey",
+        "e|fk|public.reports.reports_target_snap_id_snaps_id_fkey",
+        "n|con|public.reports.reports_target_snap_id_snaps_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.snaps",
+        "n|sch|public",
+        "n|col|public.reports.target_snap_id",
+        "n|col|public.snaps.id",
+        "e|uniqueness|public.snaps.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_target_story_id_stories_id_fkey",
+        "n|fk|public.reports.reports_target_story_id_stories_id_fkey",
+        "e|fk|public.reports.reports_target_story_id_stories_id_fkey",
+        "n|con|public.reports.reports_target_story_id_stories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|col|public.reports.target_story_id",
+        "n|col|public.stories.id",
+        "e|uniqueness|public.stories.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_evidence_media_id_media_assets_id_fkey",
+        "n|fk|public.reports.reports_evidence_media_id_media_assets_id_fkey",
+        "e|fk|public.reports.reports_evidence_media_id_media_assets_id_fkey",
+        "n|con|public.reports.reports_evidence_media_id_media_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|col|public.reports.evidence_media_id",
+        "n|col|public.media_assets.id",
+        "e|uniqueness|public.media_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "snap_recipients"
+      ],
+      "writes": [
+        "s|fk|public.snap_recipients.snap_recipients_snap_id_snaps_id_fkey",
+        "n|fk|public.snap_recipients.snap_recipients_snap_id_snaps_id_fkey",
+        "e|fk|public.snap_recipients.snap_recipients_snap_id_snaps_id_fkey",
+        "n|con|public.snap_recipients.snap_recipients_snap_id_snaps_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|tbl|public.snaps",
+        "n|sch|public",
+        "n|col|public.snap_recipients.snap_id",
+        "n|col|public.snaps.id",
+        "e|uniqueness|public.snaps.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "snap_recipients"
+      ],
+      "writes": [
+        "s|fk|public.snap_recipients.snap_recipients_recipient_id_users_id_fkey",
+        "n|fk|public.snap_recipients.snap_recipients_recipient_id_users_id_fkey",
+        "e|fk|public.snap_recipients.snap_recipients_recipient_id_users_id_fkey",
+        "n|con|public.snap_recipients.snap_recipients_recipient_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.snap_recipients.recipient_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "snap_recipients"
+      ],
+      "writes": [
+        "s|fk|public.snap_recipients.snap_recipients_open_device_id_devices_id_fkey",
+        "n|fk|public.snap_recipients.snap_recipients_open_device_id_devices_id_fkey",
+        "e|fk|public.snap_recipients.snap_recipients_open_device_id_devices_id_fkey",
+        "n|con|public.snap_recipients.snap_recipients_open_device_id_devices_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.snap_recipients",
+        "n|sch|public",
+        "n|tbl|public.devices",
+        "n|sch|public",
+        "n|col|public.snap_recipients.open_device_id",
+        "n|col|public.devices.id",
+        "e|uniqueness|public.devices.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "snaps"
+      ],
+      "writes": [
+        "s|fk|public.snaps.snaps_sender_id_users_id_fkey",
+        "n|fk|public.snaps.snaps_sender_id_users_id_fkey",
+        "e|fk|public.snaps.snaps_sender_id_users_id_fkey",
+        "n|con|public.snaps.snaps_sender_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.snaps",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.snaps.sender_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "snaps"
+      ],
+      "writes": [
+        "s|fk|public.snaps.snaps_media_id_media_assets_id_fkey",
+        "n|fk|public.snaps.snaps_media_id_media_assets_id_fkey",
+        "e|fk|public.snaps.snaps_media_id_media_assets_id_fkey",
+        "n|con|public.snaps.snaps_media_id_media_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.snaps",
+        "n|sch|public",
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|col|public.snaps.media_id",
+        "n|col|public.media_assets.id",
+        "e|uniqueness|public.media_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "stories"
+      ],
+      "writes": [
+        "s|fk|public.stories.stories_author_id_users_id_fkey",
+        "n|fk|public.stories.stories_author_id_users_id_fkey",
+        "e|fk|public.stories.stories_author_id_users_id_fkey",
+        "n|con|public.stories.stories_author_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.stories.author_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "stories"
+      ],
+      "writes": [
+        "s|fk|public.stories.stories_media_id_media_assets_id_fkey",
+        "n|fk|public.stories.stories_media_id_media_assets_id_fkey",
+        "e|fk|public.stories.stories_media_id_media_assets_id_fkey",
+        "n|con|public.stories.stories_media_id_media_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|tbl|public.media_assets",
+        "n|sch|public",
+        "n|col|public.stories.media_id",
+        "n|col|public.media_assets.id",
+        "e|uniqueness|public.media_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_audience_members"
+      ],
+      "writes": [
+        "s|fk|public.story_audience_members.story_audience_members_story_id_stories_id_fkey",
+        "n|fk|public.story_audience_members.story_audience_members_story_id_stories_id_fkey",
+        "e|fk|public.story_audience_members.story_audience_members_story_id_stories_id_fkey",
+        "n|con|public.story_audience_members.story_audience_members_story_id_stories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.story_audience_members",
+        "n|sch|public",
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|col|public.story_audience_members.story_id",
+        "n|col|public.stories.id",
+        "e|uniqueness|public.stories.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_audience_members"
+      ],
+      "writes": [
+        "s|fk|public.story_audience_members.story_audience_members_user_id_users_id_fkey",
+        "n|fk|public.story_audience_members.story_audience_members_user_id_users_id_fkey",
+        "e|fk|public.story_audience_members.story_audience_members_user_id_users_id_fkey",
+        "n|con|public.story_audience_members.story_audience_members_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.story_audience_members",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.story_audience_members.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_views"
+      ],
+      "writes": [
+        "s|fk|public.story_views.story_views_story_id_stories_id_fkey",
+        "n|fk|public.story_views.story_views_story_id_stories_id_fkey",
+        "e|fk|public.story_views.story_views_story_id_stories_id_fkey",
+        "n|con|public.story_views.story_views_story_id_stories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.story_views",
+        "n|sch|public",
+        "n|tbl|public.stories",
+        "n|sch|public",
+        "n|col|public.story_views.story_id",
+        "n|col|public.stories.id",
+        "e|uniqueness|public.stories.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "story_views"
+      ],
+      "writes": [
+        "s|fk|public.story_views.story_views_viewer_id_users_id_fkey",
+        "n|fk|public.story_views.story_views_viewer_id_users_id_fkey",
+        "e|fk|public.story_views.story_views_viewer_id_users_id_fkey",
+        "n|con|public.story_views.story_views_viewer_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.story_views",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.story_views.viewer_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "streaks"
+      ],
+      "writes": [
+        "s|fk|public.streaks.streaks_user_low_user_high_friendships_user_low_user_high_fkey",
+        "n|fk|public.streaks.streaks_user_low_user_high_friendships_user_low_user_high_fkey",
+        "e|fk|public.streaks.streaks_user_low_user_high_friendships_user_low_user_high_fkey",
+        "n|con|public.streaks.streaks_user_low_user_high_friendships_user_low_user_high_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.streaks",
+        "n|sch|public",
+        "n|tbl|public.friendships",
+        "n|sch|public",
+        "n|col|public.streaks.user_low",
+        "n|col|public.streaks.user_high",
+        "n|col|public.friendships.user_low",
+        "n|col|public.friendships.user_high",
+        "e|uniqueness|public.friendships.user_high.user_low"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_events"
+      ],
+      "writes": [
+        "s|fk|public.user_events.user_events_user_id_users_id_fkey",
+        "n|fk|public.user_events.user_events_user_id_users_id_fkey",
+        "e|fk|public.user_events.user_events_user_id_users_id_fkey",
+        "n|con|public.user_events.user_events_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_events",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_events.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "blocks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "devices",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "friendships",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "media_assets",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "outbox_events",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reports",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "snap_recipients",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "snaps",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "stories",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "story_audience_members",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "story_views",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "streaks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_events",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "commit_state",
+      "values": [
+        "draft",
+        "committed",
+        "failed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "delivery_state",
+      "values": [
+        "sent",
+        "delivered",
+        "opened",
+        "expired"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "friendship_status",
+      "values": [
+        "pending",
+        "accepted"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "media_kind",
+      "values": [
+        "photo",
+        "video"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "media_state",
+      "values": [
+        "pending_upload",
+        "ready",
+        "pending_delete",
+        "deleted"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "platform",
+      "values": [
+        "ios",
+        "android"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "report_status",
+      "values": [
+        "open",
+        "reviewing",
+        "actioned",
+        "dismissed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "story_audience",
+      "values": [
+        "all_friends",
+        "selected"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocker_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocked_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "installation_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "platform",
+      "type": "platform",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "push_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "push_token_updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "last_seen_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "user_low",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "user_high",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "status",
+      "type": "friendship_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "requested_by",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "accepted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "owner_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "kind",
+      "type": "media_kind",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "storage_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "mime_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "declared_size_bytes",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "actual_size_bytes",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "duration_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "width",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "height",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "blurhash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "state",
+      "type": "media_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending_upload'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "ready_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "hold_until",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "outbox_events_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "topic",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "payload",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "attempts",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "available_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "processed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reporter_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "target_user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "target_snap_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "target_story_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "evidence_media_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "details",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "status",
+      "type": "report_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'open'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "resolved_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "recipient_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "state",
+      "type": "delivery_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'sent'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "delivered_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "opened_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "open_device_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "open_grace_until",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "expired_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "sender_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "media_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "client_send_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "overlays",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "view_seconds",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "state",
+      "type": "commit_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "committed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "author_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "media_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "client_post_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "overlays",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "audience",
+      "type": "story_audience",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'all_friends'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "state",
+      "type": "commit_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "view_count",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "committed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_audience_members",
+      "name": "story_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_audience_members",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "story_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "viewer_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "viewed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "user_low",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "user_high",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "count",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "low_sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "high_sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "last_extended_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "warned_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "user_events_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "ref_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "auth_provider_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "username",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "display_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "avatar_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocks_blocked_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "blocked_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "devices_push_token_uq",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "push_token",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"push_token\" IS NOT NULL",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_high_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_high",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_pending_upload_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" = 'pending_upload'",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_pending_delete_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "hold_until",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": true,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" = 'pending_delete'",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "outbox_pending_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "available_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"processed_at\" IS NULL",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_open_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"status\" IN ('open', 'reviewing')",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_inbox_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "recipient_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "snap_id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": true,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_live_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "recipient_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "snap_id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": true,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" IN ('sent', 'delivered')",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_expiry_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" IN ('sent', 'delivered')",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_sender_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "sender_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": true,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_feed_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "author_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": true,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" = 'committed'",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_expiry_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"state\" = 'committed'",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "story_views_viewer_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "viewer_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "story_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "streaks_expiry_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "\"count\" > 0",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "user_events_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocks_blocker_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "blocker_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocks_blocked_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "blocked_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "devices_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_user_low_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_low"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_user_high_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_high"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_requested_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "requested_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_assets_owner_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_reporter_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "reporter_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_target_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "target_user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_target_snap_id_snaps_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "target_snap_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "snaps",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_target_story_id_stories_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "target_story_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "stories",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_evidence_media_id_media_assets_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "evidence_media_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "media_assets",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_snap_id_snaps_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "snap_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "snaps",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_recipient_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "recipient_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_open_device_id_devices_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "open_device_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "devices",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_sender_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "sender_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_media_id_media_assets_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "media_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "media_assets",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_author_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "author_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_media_id_media_assets_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "media_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "media_assets",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "story_audience_members",
+      "name": "story_audience_members_story_id_stories_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "story_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "stories",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "story_audience_members",
+      "name": "story_audience_members_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "story_views_story_id_stories_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "story_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "stories",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "story_views_viewer_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "viewer_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "streaks_user_low_user_high_friendships_user_low_user_high_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_low",
+        "user_high"
+      ],
+      "schemaTo": "public",
+      "tableTo": "friendships",
+      "columnsTo": [
+        "user_low",
+        "user_high"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "user_events_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocks_pkey",
+      "columns": [
+        "blocker_id",
+        "blocked_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_pkey",
+      "columns": [
+        "user_low",
+        "user_high"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_pkey",
+      "columns": [
+        "snap_id",
+        "recipient_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "story_audience_members",
+      "name": "story_audience_members_pkey",
+      "columns": [
+        "story_id",
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "story_views",
+      "name": "story_views_pkey",
+      "columns": [
+        "story_id",
+        "viewer_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "streaks_pkey",
+      "columns": [
+        "user_low",
+        "user_high"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "devices_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_assets_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "outbox_events",
+      "name": "outbox_events_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_events",
+      "name": "user_events_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "devices",
+      "name": "devices_user_installation_uq",
+      "nameExplicit": true,
+      "columns": [
+        "user_id",
+        "installation_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_sender_client_send_uq",
+      "nameExplicit": true,
+      "columns": [
+        "sender_id",
+        "client_send_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_author_client_post_uq",
+      "nameExplicit": true,
+      "columns": [
+        "author_id",
+        "client_post_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_assets_storage_key_key",
+      "nameExplicit": false,
+      "columns": [
+        "storage_key"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_media_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "media_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_media_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "media_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_auth_provider_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "auth_provider_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_username_key",
+      "nameExplicit": false,
+      "columns": [
+        "username"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "blocks",
+      "name": "blocks_not_self",
+      "value": "\"blocker_id\" <> \"blocked_id\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_pair_order",
+      "value": "\"user_low\" < \"user_high\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_requester_in_pair",
+      "value": "\"requested_by\" IN (\"user_low\", \"user_high\")",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "friendships",
+      "name": "friendships_accepted_at_matches_status",
+      "value": "(\"status\" = 'accepted') = (\"accepted_at\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_declared_size_positive",
+      "value": "\"declared_size_bytes\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_duration_range",
+      "value": "\"duration_ms\" BETWEEN 1 AND 10000",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "media_assets",
+      "name": "media_duration_only_video",
+      "value": "\"kind\" = 'video' OR \"duration_ms\" IS NULL",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "name": "reports_has_target",
+      "value": "num_nonnulls(\"target_user_id\", \"target_snap_id\", \"target_story_id\") >= 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_opened_at_matches_state",
+      "value": "(\"state\" = 'opened') = (\"opened_at\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "snap_recipients",
+      "name": "snap_recipients_expired_at_matches_state",
+      "value": "(\"state\" = 'expired') = (\"expired_at\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_view_seconds_range",
+      "value": "\"view_seconds\" BETWEEN 1 AND 10",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "snaps",
+      "name": "snaps_overlays_shape",
+      "value": "CASE WHEN jsonb_typeof(\"overlays\") = 'array'\n             THEN jsonb_array_length(\"overlays\") <= 20 AND octet_length((\"overlays\")::text) <= 10000\n             ELSE false END",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "stories",
+      "name": "stories_overlays_shape",
+      "value": "CASE WHEN jsonb_typeof(\"overlays\") = 'array'\n             THEN jsonb_array_length(\"overlays\") <= 20 AND octet_length((\"overlays\")::text) <= 10000\n             ELSE false END",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "streaks_pair_order",
+      "value": "\"user_low\" < \"user_high\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "streaks",
+      "name": "streaks_count_non_negative",
+      "value": "\"count\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_username_format",
+      "value": "\"username\" = lower(\"username\") AND \"username\" ~ '^[a-z0-9_.]{3,30}$'",
+      "entityType": "checks"
+    }
+  ]
+}
